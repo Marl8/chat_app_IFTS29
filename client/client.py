@@ -11,14 +11,14 @@ def startClient():
         # Conectarse al servidor
         client_socket.connect((HOST, PORT))
 
-        print("Conectado al servidor. Ingrese 'salir' para terminar.")
+        print("Conectado al servidor. Ingrese 'exito' para terminar.")
 
         while True:
             mensaje = input("Mensaje: ")
             
-            if mensaje.lower() == "salir":
+            if mensaje.lower() == "exito":
                 break
-
+            
             # Enviar mensaje
             client_socket.send(mensaje.encode())
 

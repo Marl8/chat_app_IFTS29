@@ -7,7 +7,7 @@ def handleClient(clientSocket, ClientAddress):
         while True:
             # Recibimos el mensaje
             data = clientSocket.recv(1024).decode()
-            if not data:
+            if not data or data.lower() == "exito":
                 break
 
             # Procesamos mensaje
@@ -20,4 +20,4 @@ def handleClient(clientSocket, ClientAddress):
     except Exception as e:
         print(f"Error manejando el cliente {ClientAddress}: {e}")
     finally:
-        clientSocket.close()
+        clientSocket.close()  
